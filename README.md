@@ -85,6 +85,15 @@ Ho ho ho! This repository contains my solutions for the Advent of Code 2025 chal
 ├── 🎁 4/                    # Day 4: Forklift Paper Roll Optimization
 │   ├── 🚛 forklift.ts       # Paper roll accessibility analysis
 │   └── 📝 input.txt         # Paper roll grid layout
+├── 🎁 6/                    # Day 6: Cephalopod Math Homework
+│   ├── 🧮 cephalopodMath.ts # Space-delimited worksheet parser
+│   └── 📝 input.txt         # Math worksheet data
+├── 🎁 7/                    # Day 7: Tachyon Manifold Repair
+│   ├── ⚡ laboratories.ts   # Beam splitting simulation
+│   └── 📝 input.txt         # Laboratory grid layout
+├── 🎁 8/                    # Day 8: Junction Box Circuits
+│   ├── ⚡ junctionBoxes.ts   # Christmas light circuit optimization
+│   └── 📝 input.txt         # Junction box 3D coordinates
 ├── 📦 package.json          # Dependencies & scripts
 └── 🎅 README.md             # You are here! Ho ho ho!
 ```
@@ -133,6 +142,39 @@ The printing department has paper rolls scattered across a grid, and forklifts n
 - 🚛 **Part 2**: Recursively removes all possible paper rolls until none remain accessible
 - 📍 Grid-based neighbor counting in 8 directions
 
+### 🎁 Day 6: Cephalopod Math Homework
+*"Help the cephalopods parse their space-delimited math worksheets!"*
+
+The cephalopods need help with their homework - parsing numbers and operators from a space-delimited worksheet format. The challenge involves correctly identifying column boundaries and extracting vertical number sequences.
+
+**Features:**
+- 🧮 **Space-delimited parsing**: Handles variable spacing between numbers and operators
+- 📊 **Column detection**: Identifies operator positions to determine column widths
+- 🔢 **Vertical number construction**: Reads numbers vertically from worksheet columns
+- ✅ **Math validation**: Performs calculations to verify worksheet correctness
+
+### 🎁 Day 7: Tachyon Manifold Repair
+*"Fix the teleporter by simulating beam splitting through laboratory equipment!"*
+
+Repair the teleporter's tachyon manifold by tracing light beams through a laboratory filled with splitters and mirrors. The beams split and bounce in complex patterns that must be carefully tracked.
+
+**Features:**
+- ⚡ **Part 1**: Simulate beam splitting and count unique beam paths (Result: 1594)
+- ⚡ **Part 2**: Count quantum timeline variations with memoization (Result: 15,650,261,281,478)
+- 🔄 **Grid simulation**: Track beam positions and directions through laboratory equipment
+- 🧠 **Memoization**: Optimize recursive calculations for massive timeline counting
+
+### 🎁 Day 8: Junction Box Circuits
+*"Help the Elves connect Christmas lights across the playground!"*
+
+The Elves need to connect suspended junction boxes with strings of Christmas lights. Find the optimal connections to create circuits while minimizing cable usage. The solution uses graph theory and Union-Find data structures.
+
+**Features:**
+- ⚡ **Part 1**: Connect 1000 shortest pairs, calculate product of three largest circuits
+- ⚡ **Part 2**: Connect all boxes into one circuit, find final connection coordinates
+- 🔗 3D distance calculations and minimum spanning tree algorithms
+- 📊 Union-Find data structure for efficient connectivity tracking
+
 
 ## 🚀 Getting Started
 
@@ -179,6 +221,27 @@ npx tsx joltage.ts
 cd 4/
 # Add your puzzle input to input.txt, then:
 npx tsx forklift.ts
+```
+
+**Day 6 - Cephalopod Math:**
+```bash
+cd 6/
+# Add your puzzle input to input.txt, then:
+npx tsx cephalopodMath.ts
+```
+
+**Day 7 - Tachyon Manifold:**
+```bash
+cd 7/
+# Add your puzzle input to input.txt, then:
+npx tsx laboratories.ts
+```
+
+**Day 8 - Junction Box Circuits:**
+```bash
+cd 8/
+# Add your puzzle input to input.txt, then:
+npx tsx junctionBoxes.ts
 ```
 
 ## 🎅 Technologies Used
