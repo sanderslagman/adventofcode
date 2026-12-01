@@ -74,27 +74,6 @@ Ho ho ho! This repository contains my solutions for the Advent of Code challenge
 ```
 🎄 adventofcode/
 ├── 📅 2025/
-│   ├── 🎁 1/                    # Day 1: Safe Cracking Adventure
-│   │   ├── 🔐 crackSafe.ts      # Combination lock simulation
-│   │   └── 📝 input.txt         # Secret combination steps
-│   ├── 🎁 2/                    # Day 2: Gift Shop Pattern Detective
-│   │   ├── 🔍 patterns.ts       # Invalid product ID detection
-│   │   └── 📝 input.txt         # Product ID ranges to check
-│   ├── 🎁 3/                    # Day 3: Battery Joltage Calculator
-│   │   ├── ⚡ joltage.ts        # Battery bank optimization
-│   │   └── 📝 input.txt         # Battery joltage ratings
-│   ├── 🎁 4/                    # Day 4: Forklift Paper Roll Optimization
-│   │   ├── 🚛 forklift.ts       # Paper roll accessibility analysis
-│   │   └── 📝 input.txt         # Paper roll grid layout
-│   ├── 🎁 6/                    # Day 6: Cephalopod Math Homework
-│   │   ├── 🧮 cephalopodMath.ts # Space-delimited worksheet parser
-│   │   └── 📝 input.txt         # Math worksheet data
-│   ├── 🎁 7/                    # Day 7: Tachyon Manifold Repair
-│   │   ├── ⚡ laboratories.ts   # Beam splitting simulation
-│   │   └── 📝 input.txt         # Laboratory grid layout
-│   └── 🎁 8/                    # Day 8: Junction Box Circuits
-│       ├── ⚡ junctionBoxes.ts  # Christmas light circuit optimization
-│       └── 📝 input.txt         # Junction box 3D coordinates
 ├── 📅 2026/
 │   └── 🎁 1/                    # Day 1: Dusty Shed
 │       ├── 🚂 mostCommon.ts     # Most common ID finder
@@ -111,17 +90,7 @@ Ho ho ho! This repository contains my solutions for the Advent of Code challenge
 |-----|--------|----------|
 | [1](2026/1/README.md) | Dusty Shed | [mostCommon.ts](2026/1/mostCommon.ts) |
 
-### 📅 2025
 
-| Day | Puzzle | Solution |
-|-----|--------|----------|
-| [1](2025/1/README.md) | Cracking the Safe | [crackSafe.ts](2025/1/crackSafe.ts) |
-| [2](2025/2/README.md) | Gift Shop Pattern Detective | [patterns.ts](2025/2/patterns.ts) |
-| [3](2025/3/README.md) | Battery Joltage Calculator | [joltage.ts](2025/3/joltage.ts) |
-| [4](2025/4/README.md) | Forklift Paper Roll Optimization | [forklift.ts](2025/4/forklift.ts) |
-| [6](2025/6/README.md) | Cephalopod Math Homework | [cephalopodMath.ts](2025/6/cephalopodMath.ts) |
-| [7](2025/7/README.md) | Tachyon Manifold Repair | [laboratories.ts](2025/7/laboratories.ts) |
-| [8](2025/8/README.md) | Junction Box Circuits | [junctionBoxes.ts](2025/8/junctionBoxes.ts) |
 
 ## 🚀 Getting Started
 
@@ -149,20 +118,6 @@ npx tsx <filename>.ts
 ```
 
 See each day's README for specific instructions.
-
-## 🎅 Technologies Used
-
-- **TypeScript** - Because even Santa's code needs type safety! ✅
-- **Node.js** - Powering the North Pole's computational sleigh
-- **tsx** - For running TypeScript faster than Rudolph flies
-
-## 🎄 Code Philosophy
-
-Each solution follows these North Pole coding standards:
-- ❄️ **Clean & Readable**: Code so clear, even the reindeer can understand it
-- 🎁 **Well Documented**: Comments more detailed than Santa's naughty/nice list
-- 🔧 **Modular**: Functions organized like Santa's workshop - everything in its place
-- 🎯 **Efficient**: Solutions that run faster than Santa's sleigh on Christmas Eve
 
 ## 🧝‍♂️ Author
 
