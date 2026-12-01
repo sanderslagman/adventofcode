@@ -1,4 +1,4 @@
-# 🎄 Advent of Code 2025 - TypeScript Journey 🎄
+# 🎄 Advent of Code - TypeScript Journey 🎄
 
 ```
 
@@ -64,117 +64,64 @@
 ```
 
 
-*"'Twas the night before Christmas, and all through the code,  
+*"'Twas the night before Christmas, and all through the code,
 Not a bug was stirring, not even a node..."* 🐛
 
-Ho ho ho! This repository contains my solutions for the Advent of Code 2025 challenge, where I'm sleighing through algorithmic puzzles one TypeScript solution at a time! Each day brings new coding challenges that would make even Santa's elves scratch their pointy hats. 🧝‍♂️
+Ho ho ho! This repository contains my solutions for the Advent of Code challenges, where I'm sleighing through algorithmic puzzles one TypeScript solution at a time! Each day brings new coding challenges that would make even Santa's elves scratch their pointy hats. 🧝‍♂️
 
 ## 🎄 Project Structure
 
 ```
-🎄 adventofcode2025/
-├── 🎁 1/                    # Day 1: Safe Cracking Adventure
-│   ├── 🔐 crackSafe.ts      # Combination lock simulation
-│   └── 📝 input.txt         # Secret combination steps
-├── 🎁 2/                    # Day 2: Gift Shop Pattern Detective  
-│   ├── 🔍 patterns.ts       # Invalid product ID detection
-│   └── 📝 input.txt         # Product ID ranges to check
-├── 🎁 3/                    # Day 3: Battery Joltage Calculator
-│   ├── ⚡ joltage.ts        # Battery bank optimization
-│   └── 📝 input.txt         # Battery joltage ratings
-├── 🎁 4/                    # Day 4: Forklift Paper Roll Optimization
-│   ├── 🚛 forklift.ts       # Paper roll accessibility analysis
-│   └── 📝 input.txt         # Paper roll grid layout
-├── 🎁 6/                    # Day 6: Cephalopod Math Homework
-│   ├── 🧮 cephalopodMath.ts # Space-delimited worksheet parser
-│   └── 📝 input.txt         # Math worksheet data
-├── 🎁 7/                    # Day 7: Tachyon Manifold Repair
-│   ├── ⚡ laboratories.ts   # Beam splitting simulation
-│   └── 📝 input.txt         # Laboratory grid layout
-├── 🎁 8/                    # Day 8: Junction Box Circuits
-│   ├── ⚡ junctionBoxes.ts   # Christmas light circuit optimization
-│   └── 📝 input.txt         # Junction box 3D coordinates
-├── 📦 package.json          # Dependencies & scripts
-└── 🎅 README.md             # You are here! Ho ho ho!
+🎄 adventofcode/
+├── 📅 2025/
+│   ├── 🎁 1/                    # Day 1: Safe Cracking Adventure
+│   │   ├── 🔐 crackSafe.ts      # Combination lock simulation
+│   │   └── 📝 input.txt         # Secret combination steps
+│   ├── 🎁 2/                    # Day 2: Gift Shop Pattern Detective
+│   │   ├── 🔍 patterns.ts       # Invalid product ID detection
+│   │   └── 📝 input.txt         # Product ID ranges to check
+│   ├── 🎁 3/                    # Day 3: Battery Joltage Calculator
+│   │   ├── ⚡ joltage.ts        # Battery bank optimization
+│   │   └── 📝 input.txt         # Battery joltage ratings
+│   ├── 🎁 4/                    # Day 4: Forklift Paper Roll Optimization
+│   │   ├── 🚛 forklift.ts       # Paper roll accessibility analysis
+│   │   └── 📝 input.txt         # Paper roll grid layout
+│   ├── 🎁 6/                    # Day 6: Cephalopod Math Homework
+│   │   ├── 🧮 cephalopodMath.ts # Space-delimited worksheet parser
+│   │   └── 📝 input.txt         # Math worksheet data
+│   ├── 🎁 7/                    # Day 7: Tachyon Manifold Repair
+│   │   ├── ⚡ laboratories.ts   # Beam splitting simulation
+│   │   └── 📝 input.txt         # Laboratory grid layout
+│   └── 🎁 8/                    # Day 8: Junction Box Circuits
+│       ├── ⚡ junctionBoxes.ts  # Christmas light circuit optimization
+│       └── 📝 input.txt         # Junction box 3D coordinates
+├── 📅 2026/
+│   └── 🎁 1/                    # Day 1: Dusty Shed
+│       ├── 🚂 mostCommon.ts     # Most common ID finder
+│       └── 📝 puzzleInput.txt   # Container ID list
+├── 📦 package.json              # Dependencies & scripts
+└── 🎅 README.md                 # You are here! Ho ho ho!
 ```
 
-## ❄️ Solutions Overview
+## ❄️ Solutions
 
-### 🎁 Day 1: Cracking the Safe
-*"Santa's locked the password behinf a ... password?!"*
+### 📅 2026
 
-The elves need help opening Santa's combination safe. Using a series of left and right rotations, we simulate the knob movements and track how many times we pass through or land on specific values.
+| Day | Puzzle | Solution |
+|-----|--------|----------|
+| [1](2026/1/README.md) | Dusty Shed | [mostCommon.ts](2026/1/mostCommon.ts) |
 
-**Features:**
-- 🔐 Safe simulation with customizable parameters
-- 🎯 **Part 1**: Tracks landing on a given position 
-- 🎯 **Part 2**: Tracks the amount of pass-throughs on a given position
-- 🔄 Handles wraparound rotations like a real safe
+### 📅 2025
 
-### 🎁 Day 2: Gift Shop Pattern Detective
-*"Invalid product IDs are sneaking into the North Pole gift shop database!"*
-
-A mischievous young elf has been adding invalid product IDs with repeating digit patterns. Our job is to identify and sum up these problematic IDs across various ranges.
-
-**Features:**
-- 🎯 **Part 1**: Detects patterns repeated exactly twice (55, 6464, 123123)
-- 🎯 **Part 2**: Detects patterns repeated at least twice (111, 12341234, 1212121212)
-- 📊 Processes large ranges efficiently
-- 🔍 Comprehensive pattern detection algorithms
-
-### 🎁 Day 3: Battery Joltage Calculator
-*"The escalator needs power, and we've got batteries to spare!"*
-
-The underground escalator is offline and needs joltage from battery banks. Each bank contains multiple batteries with joltage ratings from 1-9. We need to select the optimal batteries to produce maximum joltage.
-
-**Features:**
-- ⚡ **Part 1**: Selects 2 batteries per bank for maximum 2-digit joltage
-- ⚡ **Part 2**: Selects 12 batteries per bank for maximum 12-digit joltage
-- 🧮 Uses greedy algorithm for optimal battery selection
-
-### 🎁 Day 4: Forklift Paper Roll Optimization
-*"Help the printing department optimize their forklift operations!"*
-
-The printing department has paper rolls scattered across a grid, and forklifts need to access them efficiently. A paper roll can only be accessed if it has fewer than 4 adjacent paper rolls. Help optimize the workflow so forklifts can break through to the cafeteria!
-
-**Features:**
-- 🚛 **Part 1**: Identifies initially accessible paper rolls
-- 🚛 **Part 2**: Recursively removes all possible paper rolls until none remain accessible
-- 📍 Grid-based neighbor counting in 8 directions
-
-### 🎁 Day 6: Cephalopod Math Homework
-*"Help the cephalopods parse their space-delimited math worksheets!"*
-
-The cephalopods need help with their homework - parsing numbers and operators from a space-delimited worksheet format. The challenge involves correctly identifying column boundaries and extracting vertical number sequences.
-
-**Features:**
-- 🧮 **Space-delimited parsing**: Handles variable spacing between numbers and operators
-- 📊 **Column detection**: Identifies operator positions to determine column widths
-- 🔢 **Vertical number construction**: Reads numbers vertically from worksheet columns
-- ✅ **Math validation**: Performs calculations to verify worksheet correctness
-
-### 🎁 Day 7: Tachyon Manifold Repair
-*"Fix the teleporter by simulating beam splitting through laboratory equipment!"*
-
-Repair the teleporter's tachyon manifold by tracing light beams through a laboratory filled with splitters and mirrors. The beams split and bounce in complex patterns that must be carefully tracked.
-
-**Features:**
-- ⚡ **Part 1**: Simulate beam splitting and count unique beam paths (Result: 1594)
-- ⚡ **Part 2**: Count quantum timeline variations with memoization (Result: 15,650,261,281,478)
-- 🔄 **Grid simulation**: Track beam positions and directions through laboratory equipment
-- 🧠 **Memoization**: Optimize recursive calculations for massive timeline counting
-
-### 🎁 Day 8: Junction Box Circuits
-*"Help the Elves connect Christmas lights across the playground!"*
-
-The Elves need to connect suspended junction boxes with strings of Christmas lights. Find the optimal connections to create circuits while minimizing cable usage. The solution uses graph theory and Union-Find data structures.
-
-**Features:**
-- ⚡ **Part 1**: Connect 1000 shortest pairs, calculate product of three largest circuits
-- ⚡ **Part 2**: Connect all boxes into one circuit, find final connection coordinates
-- 🔗 3D distance calculations and minimum spanning tree algorithms
-- 📊 Union-Find data structure for efficient connectivity tracking
-
+| Day | Puzzle | Solution |
+|-----|--------|----------|
+| [1](2025/1/README.md) | Cracking the Safe | [crackSafe.ts](2025/1/crackSafe.ts) |
+| [2](2025/2/README.md) | Gift Shop Pattern Detective | [patterns.ts](2025/2/patterns.ts) |
+| [3](2025/3/README.md) | Battery Joltage Calculator | [joltage.ts](2025/3/joltage.ts) |
+| [4](2025/4/README.md) | Forklift Paper Roll Optimization | [forklift.ts](2025/4/forklift.ts) |
+| [6](2025/6/README.md) | Cephalopod Math Homework | [cephalopodMath.ts](2025/6/cephalopodMath.ts) |
+| [7](2025/7/README.md) | Tachyon Manifold Repair | [laboratories.ts](2025/7/laboratories.ts) |
+| [8](2025/8/README.md) | Junction Box Circuits | [junctionBoxes.ts](2025/8/junctionBoxes.ts) |
 
 ## 🚀 Getting Started
 
@@ -195,54 +142,13 @@ npm install
 
 ### ❄️ Running Solutions
 
-**Day 1 - Safe Cracking:**
+Navigate to any solution folder and run:
+
 ```bash
-cd 1/
-npx tsx crackSafe.ts
-# Follow the interactive prompts or modify input.txt
+npx tsx <filename>.ts
 ```
 
-**Day 2 - Pattern Detection:**
-```bash
-cd 2/
-# Add your puzzle input to input.txt, then:
-npx tsx patterns.ts
-```
-
-**Day 3 - Battery Joltage:**
-```bash
-cd 3/
-# Add your puzzle input to input.txt, then:
-npx tsx joltage.ts
-```
-
-**Day 4 - Forklift Optimization:**
-```bash
-cd 4/
-# Add your puzzle input to input.txt, then:
-npx tsx forklift.ts
-```
-
-**Day 6 - Cephalopod Math:**
-```bash
-cd 6/
-# Add your puzzle input to input.txt, then:
-npx tsx cephalopodMath.ts
-```
-
-**Day 7 - Tachyon Manifold:**
-```bash
-cd 7/
-# Add your puzzle input to input.txt, then:
-npx tsx laboratories.ts
-```
-
-**Day 8 - Junction Box Circuits:**
-```bash
-cd 8/
-# Add your puzzle input to input.txt, then:
-npx tsx junctionBoxes.ts
-```
+See each day's README for specific instructions.
 
 ## 🎅 Technologies Used
 
