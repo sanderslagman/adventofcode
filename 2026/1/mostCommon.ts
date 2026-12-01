@@ -20,15 +20,10 @@ lines.forEach((id) => {
   frequency[id] = (frequency[id] ?? 0) + 1;
 });
 
-//Sort the frequency map and get the top 3 most common IDs
-const topThree = Object.entries(frequency)
-  .sort((a, b) => b[1] - a[1])
-  .slice(0, 3);
-
-//Sort the frequency map and get the bottom 3 least common IDs
-const bottomThree = Object.entries(frequency)
-  .sort((a, b) => a[1] - b[1])
-  .slice(0, 3);
+//Sort the frequency map and slice top and bottom 3
+const sorted = Object.entries(frequency).sort((a, b) => b[1] - a[1]);
+const topThree = sorted.slice(0, 3);
+const bottomThree = sorted.slice(-3);
 
 console.log("Top 3 most common IDs:");
 let runningTotal: number = 1;
