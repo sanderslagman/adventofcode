@@ -45,8 +45,6 @@ function buildWaypointDistances(
 }
 const waypointDistances: WaypointDistances = buildWaypointDistances(waypoints);
 
-part1();
-part2();
 
 // Part 1: follow the program exactly as given and total up the distance
 // travelled, starting from the red waypoint.
@@ -136,3 +134,6 @@ function part2(): void {
 
   console.log(`Part 2 - Total distance: ${totalDistance}`);
 }
+
+part1();
+part2();
