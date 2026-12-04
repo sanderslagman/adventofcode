@@ -14,7 +14,7 @@ const oneLongBarcode = barcodes.join("");
 // For a given barcode, find the minimum number of printer instructions.
 //
 // Key insight: the printer assigns position i the color instructions[i % k].
-// So k is INVALID iff two positions i < j with different known colors satisfy
+// So k is INVALID if two positions i < j with different known colors satisfy
 // k | (j - i)  — i.e., k divides a "conflict distance".
 //
 // Algorithm:
@@ -55,6 +55,20 @@ function minInstructions(barcode: string): number {
   return n;
 }
 
+// Given a barcode and a known-valid k, build the actual instruction string.
+// For each slot, pick the known color at that slot position (or 'r' if all are '?').
+function findPattern(barcode: string, k: number): string {
+  const pattern: string[] = [];
+  for (let j = 0; j < k; j++) {
+    let color = "r";
+    for (let i = j; i < barcode.length; i += k) {
+      if (barcode[i] !== "?") { color = barcode[i]; break; }
+    }
+    pattern.push(color);
+  }
+  return pattern.join("");
+}
+
 function part1(): void {
   const total = barcodes.reduce((sum, b) => sum + minInstructions(b), 0);
   console.log(`SOLUTION: ${total}`);
@@ -65,9 +79,28 @@ function part2(): void {
   console.log(`SOLUTION: ${total}`);
 }
 
+function patternVisualization(): void {
+  const lines: string[] = [];
+
+  for (const b of barcodes) {
+    const k = minInstructions(b);
+    lines.push(`${b} → ${findPattern(b, k)} (${k})`);
+  }
+
+  const k2 = minInstructions(oneLongBarcode);
+  const pattern2 = findPattern(oneLongBarcode, k2);
+  lines.push(`\nPart 2 pattern (length ${k2}): ${pattern2}`);
+
+  fs.writeFileSync("./patterns.txt", lines.join("\n"), "utf-8");
+  console.log(`Patterns written to patterns.txt`);
+}
+
 console.time("part1");
 part1();
 console.timeEnd("part1");
 console.time("part2");
 part2();
 console.timeEnd("part2");
+console.time("patternVisualization");
+patternVisualization();
+console.timeEnd("patternVisualization");
