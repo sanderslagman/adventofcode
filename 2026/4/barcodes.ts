@@ -1,0 +1,73 @@
+//--------------------------------------------//
+//-- Barcodes (Advent of code 2026 day 4)    --//
+//-- Fritzo (Sander Slagman)                 --//
+//--------------------------------------------//
+
+const fs = require("node:fs");
+const barcodes: string[] = fs
+  .readFileSync("./puzzleInput.txt", "utf-8")
+  .trim()
+  .split(/\r?\n/); //<- Make sure to split on both Windows and Linux line endings, /r can be seen as a r instruction otherwhise.
+
+const oneLongBarcode = barcodes.join("");
+
+// For a given barcode, find the minimum number of printer instructions.
+//
+// Key insight: the printer assigns position i the color instructions[i % k].
+// So k is INVALID iff two positions i < j with different known colors satisfy
+// k | (j - i)  — i.e., k divides a "conflict distance".
+//
+// Algorithm:
+//   1. Collect all conflict distances (O(known²)).
+//   2. Sieve: mark every divisor of every conflict distance as a bad k (O(d·√d)).
+//   3. Return the smallest k ∈ [1,n] not marked bad (O(n)).
+function minInstructions(barcode: string): number {
+  const n = barcode.length;
+
+  // Step 1: collect conflict distances
+  const conflictDists: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (barcode[i] === "?") continue;
+    for (let j = i + 1; j < n; j++) {
+      if (barcode[j] !== "?" && barcode[j] !== barcode[i]) {
+        conflictDists.push(j - i);
+      }
+    }
+  }
+
+  if (conflictDists.length === 0) return 1;
+
+  // Step 2: sieve — mark all divisors of conflict distances as bad k values
+  const bad = new Uint8Array(n + 1);
+  for (const d of conflictDists) {
+    for (let k = 1; k * k <= d; k++) {
+      if (d % k === 0) {
+        if (k <= n) bad[k] = 1;
+        if (d / k <= n) bad[d / k] = 1;
+      }
+    }
+  }
+
+  // Step 3: first valid k
+  for (let k = 1; k <= n; k++) {
+    if (!bad[k]) return k;
+  }
+  return n;
+}
+
+function part1(): void {
+  const total = barcodes.reduce((sum, b) => sum + minInstructions(b), 0);
+  console.log(`SOLUTION: ${total}`);
+}
+
+function part2(): void {
+  const total = minInstructions(oneLongBarcode);
+  console.log(`SOLUTION: ${total}`);
+}
+
+console.time("part1");
+part1();
+console.timeEnd("part1");
+console.time("part2");
+part2();
+console.timeEnd("part2");
